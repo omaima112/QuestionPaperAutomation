@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated Paper</title>
+    <link href="https://fonts.googleapis.com/css?family=Inter:400,600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            background: #181C20;
+            color: #222;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .main-card {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px 32px 32px 32px;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(24,28,32,0.18);
+        }
+        h1 {
+            text-align: center;
+            color: #2563eb;
+            margin-bottom: 32px;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+        h2 {
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            color: #2563eb;
+            margin-top: 32px;
+            font-weight: 600;
+        }
+        p {
+            font-size: 1.1em;
+            margin: 5px 0 18px 0;
+            color: #222;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background: #f6f8fa;
+            margin: 8px 0;
+            padding: 14px 18px;
+            border-radius: 10px;
+            color: #222;
+            font-size: 1.05em;
+            box-shadow: 0 2px 8px rgba(24,28,32,0.06);
+        }
+        button {
+            background-color: #2563eb;
+            color: #fff;
+            border: none;
+            padding: 12px 22px 12px 18px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            font-size: 1.1em;
+            margin: 24px 12px 0 0;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            gap: 8px;
+            font-weight: 600;
+        }
+        button:hover {
+            background-color: #1e40af;
+            color: #fff;
+        }
+        input[type="file"] {
+            margin-bottom: 18px;
+            color: #222;
+        }
+        .lucide {
+            width: 1.2em;
+            height: 1.2em;
+            vertical-align: middle;
+            stroke-width: 2.2;
+        }
+        @media (max-width: 600px) {
+            .main-card {
+                padding: 18px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-card">
+        <h1>
+            <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+            Generated Exam Paper
+        </h1>
+        <input type="file" id="imageInput" accept="image/*">
+        <h2>
+            <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M16 3v4"/><path d="M8 3v4"/></svg>
+            Paper Title:
+        </h2>
+        <p id="paperTitleDisplay"></p>
+        <h2>
+            <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Total Marks:
+        </h2>
+        <p id="totalMarksDisplay"></p>
+        <h2>
+            <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+            Selected MCQs:
+        </h2>
+        <ul id="mcqList"></ul>
+        <h2>
+            <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Selected Short Questions:
+        </h2>
+        <ul id="shortList"></ul>
+        <h2>
+            <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Selected Long Questions:
+        </h2>
+        <ul id="longList"></ul>
+        <button onclick="window.location.href='question_selection.html'">
+            <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M12 4h9"/><path d="M4 9v6a2 2 0 0 0 2 2h8"/><path d="M4 15V9a2 2 0 0 1 2-2h8"/></svg>
+            Edit Paper
+        </button>
+        <button onclick="generatePDF()">
+            <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20v-6"/><path d="M6 20v-4"/><path d="M18 20v-2"/><path d="M2 10h20"/><path d="M6 6h.01"/><path d="M18 6h.01"/></svg>
+            Generate Paper
+        </button>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const paperTitle = localStorage.getItem('paperTitle');
+            const totalMarks = localStorage.getItem('totalMarks');
+            const mcqs = JSON.parse(localStorage.getItem('selectedMCQs')) || [];
+            const shorts = JSON.parse(localStorage.getItem('selectedShorts')) || [];
+            const longs = JSON.parse(localStorage.getItem('selectedLongs')) || [];
+
+            // Display paper title and total marks
+            document.getElementById('paperTitleDisplay').textContent = paperTitle;
+            document.getElementById('totalMarksDisplay').textContent = totalMarks;
+
+            if (mcqs && mcqs.length > 0) {
+                mcqs.forEach(selectedMCQs => {
+                    const li = document.createElement('li');
+                    const [question, ...options] = selectedMCQs.split(/(?=\s[A-D]\)\s:)/);
+                    const questionText = document.createElement('span');
+                    questionText.textContent = question.trim();
+                    li.appendChild(questionText);
+                    li.appendChild(document.createElement('br'));
+                    options.forEach(option => {
+                        const optionText = document.createElement('span');
+                        optionText.textContent = option.trim();
+                        li.appendChild(optionText);
+                        li.appendChild(document.createElement('br'));
+                    });
+                    document.getElementById('mcqList').appendChild(li);
+                });
+            }
+
+            // Display selected short questions with "OR" in pairs
+            if (shorts && shorts.length > 0) {
+                for (let i = 0; i < shorts.length; i += 2) {
+                    const li = document.createElement('li');
+                    if (i + 1 < shorts.length) {
+                        li.textContent = shorts[i] + ' OR ' + shorts[i + 1];
+                    } else {
+                        li.textContent = shorts[i];
+                    }
+                    document.getElementById('shortList').appendChild(li);
+                }
+            }
+            // Display selected long questions with "OR" in pairs
+            if (longs && longs.length > 0) {
+                for (let i = 0; i < longs.length; i += 2) {
+                    const li = document.createElement('li');
+                    if (i + 1 < longs.length) {
+                        li.textContent = longs[i] + ' OR ' + longs[i + 1];
+                    } else {
+                        li.textContent = longs[i];
+                    }
+                    document.getElementById('longList').appendChild(li);
+                }
+            }
+        });
+        let logoBase64 = '';
+
+        document.getElementById('imageInput').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onloadend = function() {
+                    logoBase64 = reader.result; // This will contain the Base64 encoded string
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        async function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', putOnlyUsedFonts: true });
+           
+            // Set header texts
+            const headerText = "Roll No.  |_|_|_|_|_|_|";
+            const answerSheetText = "Answer Sheet No.___________";
+            const invigilatorSignatureText = "Sign. of Invigilator.___________";
+            const candidateSignatureText = " Sign. of Candidate.___________";
+            const versionnumbertext="Version No. |_|_|_|_|";
+            const pageWidth = doc.internal.pageSize.getWidth();
+
+            // Function to add header
+            function addHeader() {
+                doc.setFontSize(12);
+                doc.text(headerText, 33, 10); // Header on the left
+                
+                // Add "Answer Sheet No." at the top right corner
+               doc.text(answerSheetText, pageWidth - 70, 10);
+                
+                // Add "Sign. of Invigilator" below "Answer Sheet No." on the right side
+                doc.text(invigilatorSignatureText, pageWidth - 70, 20);
+
+                // Add "Sign. of Candidate" below sign.of Inviligator on the right
+                doc.text(candidateSignatureText, 138, 30);
+                 
+                //Add "Version No." beside "Roll No." on the left
+                doc.text(versionnumbertext,33,20);
+                
+                // Add a line under the header
+                doc.line(10, 35, pageWidth -10, 35); // Line under header text
+
+                
+                // Add the logo at the top left corner if it exists
+                if (logoBase64) {
+                    doc.addImage(logoBase64, 'PNG', 9, 3, 20, 20); // Adjust dimensions as needed
+                }
+            }
+        
+            addHeader();
+            // Example of setting a custom font for the header
+            doc.setFont("times new roman", "bold"); // Set to times new roman Bold
+            doc.setFontSize(22); 
+            const instituteName = localStorage.getItem('title');
+            doc.text(instituteName, 109, 45, { align: "center" }); 
+            doc.setFontSize(14);
+              // Get the paper title from localStorage
+          const paperTitle = localStorage.getItem('paperTitle');
+
+       // Determine the x-coordinate for total marks based on title length
+         let totalMarksX = paperTitle.split(' ').length === 1 ? 120 : 135;
+
+        // Draw the paper title
+       doc.text(paperTitle, 96, 52, { align: "center" });
+         // Draw the total marks at the determined x-coordinate
+          doc.text("-T.Marks:" + localStorage.getItem('totalMarks'), totalMarksX, 52, { align: "center" });
+         
+            doc.setFontSize(14);
+            doc.text("Time allowed: 20 minutes",105,58,{align:"center"});
+            
+           // Set font for the section note
+           doc.setFont("TimesNewRoman", "italic");
+            // Add the note for Section A
+             doc.setFontSize(12);
+             doc.text("Section-A is compulsory. All parts of this section are to be answered on this page and handed over to the Centre Superintendent. Deleting/Overwriting is not allowed. Do not use lead pencil.", 10, 70, { maxWidth: 190 });
+            
+             //Set to times new roman bold
+            doc.setFont("times new roman", "bold"); 
+            // Add the heading for Q1
+            doc.setFontSize(14);
+             doc.text("Q1: Circle the correct answer. Each part carries one mark.", 10, 83);
+            //finish using font
+          
+               // Set font for the mcqs and options
+               doc.setFont("TimesNewRoman", "normal");
+            const mcqs = JSON.parse(localStorage.getItem('selectedMCQs')) || [];
+            doc.setFontSize(16);
+            doc.text("SECTION-A", 90, 65);
+            let mcqPosition = 95;
+
+            mcqs.forEach((mcq, index) => {
+                if (mcqPosition > 280) { // Check if we need a new page
+                    doc.addPage();
+                    addHeader();
+                    mcqPosition = 40; // Reset position
+                }
+                doc.setFontSize(12);
+                 // Split the question and options
+    const [question, ...options] = mcq.split(/(?=\s[A-D]\)\s:)/);
+    
+    // Add question text
+    doc.text(question.trim(), 10, mcqPosition);
+    mcqPosition += 8; // Small space after the question
+
+    // Add options
+    options.forEach(option => {
+        doc.text(option.trim(), 20, mcqPosition); // Indent options for better readability
+        mcqPosition += 10; // Space between options
+    });
+
+    mcqPosition += 5; // Additional space after each question set
+});
+                   
+            // Add a small line after the MCQs finish
+             doc.line(6, mcqPosition, pageWidth -6, mcqPosition); // Small line after MCQs
+             function checkPageLimit() {
+    if (shortPosition >= 270) { // When you're near the bottom of the page
+        doc.addPage();          // Add a new page
+        shortPosition = 30;     // Reset vertical position for new page
+    }
+}
+
+            // Add pages for short and long questions
+            doc.addPage();
+            addHeader();
+            doc.setFontSize(14);
+            doc.text("Time allowed: ",25,30);
+            // Set font for the section note
+            doc.setFont("TimesNewRoman", "bold");
+            doc.setFontSize(16);
+            doc.text("SECTION-B(Marks:_) ", 90, 55,{align:"center"});
+            
+
+            // Set initial short question position
+              let shortPosition = 70; // Start below the Section B header
+
+           // Set font for the section note
+           doc.setFont("TimesNewRoman", "italic");
+            // Add the note for Section B/C
+             doc.setFontSize(12);
+             doc.text("Note: Answer all parts from Section'B' and all questions from Section'C' on the E-Sheet. Write your answers on the allotted/given spaces.", 10, 40, { maxWidth: 190 });
+           // Add a line under the Note
+             doc.line(10, 48, pageWidth - 10, 48); // Line under the Note
+
+            const shorts = JSON.parse(localStorage.getItem('selectedShorts')) || [];
+            for (let i = 0; i < shorts.length; i += 2) {
+    doc.setFontSize(12);
+    doc.setFont("TimesNewRoman", "normal");
+
+    let shortText = "";
+    if (i + 1 < shorts.length) {
+        shortText = (i / 2 + 1) + ". " + shorts[i] + " OR " + shorts[i + 1];
+    } else {
+        shortText = (i / 2 + 1) + ". " + shorts[i];
+    }
+
+    // Split the text to fit within the page width so no overlapping drama
+    const wrappedShort = doc.splitTextToSize(shortText, 180); // Adjust width as needed
+    doc.text(wrappedShort, 10, shortPosition);
+
+    // Add spacing based on how many lines the wrapped text took
+    shortPosition += wrappedShort.length * 5 + 5; // 10 per line + 5 for breathing room
+}
+checkPageLimit(); // 🔥 call this to move to next page if needed
+
+            
+         // Long questions on the same page or new if necessary
+const longs = JSON.parse(localStorage.getItem('selectedLongs')) || [];
+
+// Set to Times New Roman Bold for Section-C title
+doc.setFont("TimesNewRoman", "bold");
+doc.setFontSize(16);
+doc.text("SECTION-C", 105, shortPosition + 15, { align: "center" }); // Centered title
+shortPosition += 30; // Extra space after the title
+
+// Loop through long questions in pairs
+for (let i = 0; i < longs.length; i += 2) {
+    doc.setFontSize(12);
+    doc.setFont("TimesNewRoman", "normal");
+
+    let textToDisplay = "";
+    if (i + 1 < longs.length) {
+        textToDisplay = (i / 2 + 1) + ". " + longs[i] + " OR " + longs[i + 1];
+    } else {
+        textToDisplay = (i / 2 + 1) + ". " + longs[i];
+    }
+
+    // Split long text properly
+    const wrappedLong = doc.splitTextToSize(textToDisplay, 170); // Width limit
+    doc.text(wrappedLong, 10, shortPosition);
+
+    // Add spacing based on text height
+    shortPosition += wrappedLong.length * 5 + 10; // 10 per line + 10 extra for spacing
+}
+checkPageLimit(); // 🔥 call this to move to next page if needed
+
+    
+    // Save the PDF
+    doc.save("Generated_Paper.pdf");
+
+}
+
+    </script>
+</body>
+</html>

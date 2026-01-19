@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper Settings</title>
+    <link href="https://fonts.googleapis.com/css?family=Inter:400,600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            background: #181C20;
+            color: #222;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .main-card {
+            max-width: 400px;
+            margin: 64px auto;
+            background: #fff;
+            padding: 40px 32px 32px 32px;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(24,28,32,0.18);
+        }
+        h1 {
+            text-align: center;
+            color: #2563eb;
+            font-weight: 700;
+        }
+        .option-button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #2563eb;
+            border-radius: 6px;
+            background-color: #2563eb;
+            color: #fff;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            font-weight: 600;
+        }
+        .option-button:hover {
+            background-color: #1e40af;
+            color: #fff;
+        }
+        .selected {
+            background-color: #1e40af;
+            color: #fff;
+        }
+        #class-options {
+            display: flex;
+            flex-direction: column;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #2563eb;
+            border-radius: 6px;
+            display: none;
+        }
+        button[type="submit"] {
+            background-color: #2563eb;
+            color: #fff;
+            border: none;
+            padding: 12px 0;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            font-size: 1.1em;
+            margin: 24px auto 0 auto;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            font-weight: 600;
+        }
+        button[type="submit"]:hover {
+            background-color: #1e40af;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-card">
+        <h1>Paper Settings</h1>
+        
+        <div id="class-options">
+            <h2>Select Class:</h2>
+            <button class="option-button" onclick="setClass('SSC-I', this)">SSC-I</button>
+            <button class="option-button" onclick="setClass('SSC-II', this)">SSC-II</button>
+            <button class="option-button" onclick="setClass('HSSC-I', this)">HSSC-I</button>
+            <button class="option-button" onclick="setClass('HSSC-II', this)">HSSC-II</button>
+            <button class="option-button" onclick="showCustomClassInput()">Custom</button>
+        </div>
+        
+        <button type="submit" onclick="submitSettings()">Next</button>
+    </div>
+    
+    <script>
+        function setClass(className, button) {
+            localStorage.setItem('class', className);
+            resetButtonStyles('class-options');
+            button.classList.add('selected'); // Highlight the selected button
+        }
+
+        function showCustomClassInput() {
+            const customClass = prompt("Enter custom class name:");
+            if (customClass) {
+                localStorage.setItem('class', customClass);
+            }
+            resetButtonStyles('class-options'); // Reset styles on custom input
+        }
+
+        function resetButtonStyles(sectionId) {
+            const buttons = document.querySelectorAll(`#${sectionId} .option-button`);
+            buttons.forEach(button => button.classList.remove('selected')); // Remove highlight from all buttons
+        }
+
+        function submitSettings() {
+            const selectedClass = localStorage.getItem('class');
+            if (!selectedClass) {
+                alert("Please select a class before proceeding.");
+                return; // Prevent navigation if no class is selected
+            }
+            window.location.href = 'title_entry.html';
+            return false; // Prevent form submission
+        }
+    </script>
+</body>
+</html>
+

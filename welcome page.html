@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Page</title>
+    <link href="https://fonts.googleapis.com/css?family=Inter:400,600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #181C20;
+            color: #222;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .main-card {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(24,28,32,0.18);
+            padding: 40px 32px 32px 32px;
+            margin-top: 64px;
+            max-width: 480px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 18px;
+            color: #2563eb;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        #softwareName {
+            font-size: 1.3em;
+            color: #181C20;
+            margin-bottom: 18px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        button {
+            padding: 12px 32px;
+            font-size: 1.1em;
+            color: #fff;
+            background: #2563eb;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            font-weight: 600;
+            margin-bottom: 18px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #1e40af;
+        }
+        .features-section {
+            margin-top: 32px;
+            background: #f6f8fa;
+            border-radius: 14px;
+            padding: 24px 18px;
+            box-shadow: 0 2px 8px rgba(24,28,32,0.06);
+            width: 100%;
+        }
+        .features-section h3 {
+            color: #2563eb;
+            font-size: 1.15em;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .quality-item {
+            margin: 8px 0;
+            font-size: 1.05em;
+            color: #222;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        }
+        @media (max-width: 600px) {
+            .main-card, .features-section {
+                padding: 18px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-card">
+        <h1>Welcome</h1>
+        <div id="softwareName">Auto-Paper Formation Software</div>
+        <button id="loginButton" onclick="showSoftwareName()">Click to Proceed</button>
+        <div class="features-section">
+            <h3>Features</h3>
+            <div class="quality-item">✔ User Login</div>
+            <div class="quality-item">✔ Subject Selection</div>
+            <div class="quality-item">✔ Marks Limit Configuration</div>
+            <div class="quality-item">✔ Class Specification</div>
+            <div class="quality-item">✔ Education Center Name Entry</div>
+            <div class="quality-item">✔ Add MCQs and Long Questions</div>
+            <div class="quality-item">✔ Edit Paper Before Final Generation</div>
+            <div class="quality-item">✔ Generate Papers in FBISE Format</div>
+        </div>
+    </div>
+    <script>
+        function showSoftwareName() {
+            document.getElementById('softwareName').style.display = 'block';
+            document.getElementById('loginButton').style.display = 'none';
+            setTimeout(() => {
+                window.location.href = 'inde.html';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
