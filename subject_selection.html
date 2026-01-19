@@ -88,14 +88,14 @@
             </select>
             <button type="submit">Next</button>
         </form>
+        <script>
+            function selectSubject() {
+                const subject = document.getElementById('subject').value;
+                localStorage.setItem('subject', subject); // Store selected subject
+                window.location.href = 'paper_settings.html';
+                return false; // Prevent form submission
+            }
+        </script>
     </div>
-    <script>
-        function selectSubject() {
-            const subject = document.getElementById('subject').value;
-            localStorage.setItem('subject', subject); // Store selected subject
-            window.location.href = 'paper_settings.html';
-            return false; // Prevent form submission
-        }
-    </script>
 </body>
 </html>

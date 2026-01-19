@@ -98,7 +98,6 @@
         
         <button type="submit" onclick="submitSettings()">Next</button>
     </div>
-    
     <script>
         function setClass(className, button) {
             localStorage.setItem('class', className);
@@ -123,10 +122,10 @@
             const selectedClass = localStorage.getItem('class');
             if (!selectedClass) {
                 alert("Please select a class before proceeding.");
-                return; // Prevent navigation if no class is selected
+                return;
             }
             window.location.href = 'title_entry.html';
-            return false; // Prevent form submission
+            return false;
         }
     </script>
 </body>
